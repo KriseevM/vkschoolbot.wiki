@@ -36,7 +36,12 @@
 * [**api/updateHomework.php**](#apiupdatehomeworkphp) - обновить информацию о задании по конкретному предмету
 * [**api/updateSchedule.php**](#apiupdateschedulephp) - обновить расписание
 * [**api/updateChanges.php**](#apiupdatechangesphp) - обновить изменения в расписании
-* [**api/addSubjects.php**](#apiaddsubjectsphp) - добавление предметов в базу данных (выполняется только с ключом с повышенными привилегиями)
+
+Следующие методы можно отнести в отдельную группу, но в целом они схожи с update-методами. Единственное отличие - пользователь, с данными которого создавался ключ доступа, должен иметь значение pr_level = 2. Вот эти методы: 
+* [**api/addSubjects.php**](#apiaddsubjectsphp) - добавление предметов
+* [**api/deleteSubjects.php**](#apideletesubjectsphp) - удаление предметов
+* [**api/newUser.php**](#apinewuserphp) - добавление пользователя
+* [**api/deleteUser.php**](#apideleteuserphp) - удаление пользователя
 
 # Методы API
 
@@ -277,6 +282,37 @@
                 'items':{
                     'type':'string',
                     "pattern":"^[\\\\wА-Яа-яЁё\\\\s-]{1,50}$"
+                }, 
+                'required':true
+            },
+            'key':{
+                'type':'string', 
+                'required':true
+            }
+        }
+    }
+
+### Результат выполнения:
+
+В случае успешного выполнения ответ сервера будет выглядеть следующим образом:
+
+    {"result":true}
+
+## api/deleteSubjects.php
+
+Метод для удаления предметов из таблицы базы данных по их ID. Может выполняться только с ключом доступа пользователя с pr_level = 2
+
+### Тело запроса:
+
+В теле запроса должен быть JSON-объект, описываемый схемой:
+
+    {
+        'type':'object',
+        'properties':{
+            'IDs':{
+                'type':'array', 
+                'items':{
+                    'type':'integer'
                 }, 
                 'required':true
             },
