@@ -58,13 +58,25 @@
 Если не возникло ошибок, то результатом будет JSON-объект, определяемый схемой:
 
     {
-        'type':'object',
-        'patternProperties':{
-            '^\\d+$':{
-                'type':'string'
+        type':'array',
+        'items':
+        {
+            'type':'object',
+            'properties':
+            {
+                'ID':
+                {
+                    'type':'integer',
+                    'required':true
+                },
+                'Name':
+                {
+                    'type':'string',
+                    'required':true
+                },
+                'additionalProperties':false
             }
-        },
-        'additionalProperties':false
+        }
     }
 
 ## api/getHomework.php
