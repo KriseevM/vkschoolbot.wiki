@@ -105,7 +105,7 @@
         }
     }
 
-## api/getSchedule.php
+## api/getTimetable.php
 
 Метод для получения расписания на всю неделю в числовом и текстовом виде.
 
@@ -120,7 +120,7 @@
     {
         'type':'object',
         'properties':{
-            'NumericSchedule':{
+            'NumericTimetable':{
                 'type': 'array',
                 'items':{
                     'type':'array',
@@ -130,7 +130,7 @@
                 },
                 'required':true
             },
-            'TextSchedule':{
+            'TextTimetable':{
                 'type':'array',
                 'items':{
                     'type':'string'
